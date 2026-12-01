@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Masters</title>
+<style>
+  :root{
+    --bg:#0f0f0f; --panel:#1c1c1c; --panel2:#272727; --line:#333; --txt:#f1f1f1; --mut:#aaa; --red:#ff0033;
+    --C:#9aa0a6; --R:#3ea6ff; --E:#b36bff; --L:#ffb300; --M:#ff2d55; --S:#00e5ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  button{font:inherit;color:inherit;cursor:pointer;border:0}
+  header{position:sticky;top:0;z-index:20;background:#0f0f0fee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:16px;padding:10px 18px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.5px}
+  .logo i{background:var(--red);width:34px;height:24px;border-radius:7px;display:inline-grid;place-items:center;font-style:normal;font-size:11px}
+  nav{display:flex;gap:6px;margin-left:12px;flex-wrap:wrap}
+  nav button{background:transparent;padding:8px 14px;border-radius:18px;color:var(--mut);font-weight:600}
+  nav button.on{background:var(--txt);color:#000}
+  .stats{margin-left:auto;display:flex;gap:14px;color:var(--mut);font-size:14px}
+  .stats b{color:var(--txt)}
+  main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+
+  /* ---- Pulls ---- */
+  .pullbox{display:grid;place-items:center;text-align:center;gap:14px;padding:30px 10px}
+  .pack{width:190px;height:260px;border-radius:18px;background:linear-gradient(145deg,#ff0033,#8a001c);position:relative;
+    box-shadow:0 18px 50px #ff003344,inset 0 0 0 3px #ffffff22;display:grid;place-items:center;transition:transform .2s}
+  .pack:hover{transform:translateY(-4px) rotate(-1.5deg)}
+  .pack::before{content:"";position:absolute;inset:10px;border-radius:12px;border:2px dashed #ffffff44}
+  .pack .play{width:90px;height:64px;background:#fff;border-radius:18px;display:grid;place-items:center}
+  .pack .play::after{content:"";border-left:24px solid var(--red);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+  .pack small{position:absolute;bottom:22px;font-weight:800;letter-spacing:2px;font-size:12px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .btn{background:var(--red);padding:12px 22px;border-radius:24px;font-weight:700;text-decoration:none;color:var(--txt);display:inline-block}
+  .btn.alt{background:var(--panel2)}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .btn:not(:disabled):hover{filter:brightness(1.15)}
+  .hint{color:var(--mut);font-size:13px}
+  h2{margin:26px 0 12px;font-size:17px}
+
+  /* ---- Cartes ---- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .card{position:relative;aspect-ratio:3/4.1;border-radius:14px;background:var(--panel);border:2px solid var(--rc);
+    display:flex;flex-direction:column;overflow:hidden}
+  .grid .card{cursor:pointer}
+  .card .art{position:relative;flex:1;min-height:0;display:grid;place-items:center;font-size:54px;overflow:hidden;
+    background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc) 35%,#000),#111 75%)}
+  .card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;background:#111}
+  .card .nm{padding:8px 8px 2px;font-weight:700;font-size:13px;text-align:center;min-height:38px;display:grid;place-items:center;line-height:1.2}
+  .card .rl{text-align:center;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--rc);padding-bottom:2px}
+  .card .num{text-align:center;font-size:10px;color:var(--mut);padding:0 4px 7px}
+  .card .cnt{position:absolute;top:6px;right:6px;z-index:2;background:#000a;border-radius:10px;padding:1px 7px;font-size:12px;font-weight:700}
+  .card .new{position:absolute;top:6px;left:6px;z-index:2;background:var(--red);border-radius:10px;padding:1px 7px;font-size:11px;font-weight:800}
+  .card .own{position:absolute;top:6px;left:6px;z-index:2;background:#1a9d4a;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:800}
+  .card.dim{opacity:.55;filter:grayscale(.7)}
+  .r-C{--rc:var(--C)} .r-R{--rc:var(--R)} .r-E{--rc:var(--E)} .r-L{--rc:var(--L)} .r-M{--rc:var(--M)} .r-S{--rc:var(--S)}
+  .r-E.card{box-shadow:0 0 14px #b36bff66}
+  .r-L.card{box-shadow:0 0 20px #ffb30088}
+  .r-M.card:not(.dim){box-shadow:0 0 26px #ff2d55aa;animation:hue 3s linear infinite}
+  .r-S.card:not(.dim){box-shadow:0 0 28px #00e5ffaa,0 0 60px #ff00ff55;animation:hue 2.2s linear infinite}
+  @keyframes hue{to{filter:hue-rotate(360deg)}}
+
+  /* ---- Fenêtre (révélation / détail) ---- */
+  #overlay{position:fixed;inset:0;background:#000d;z-index:50;display:none;overflow:auto;padding:30px 14px}
+  #overlay.show{display:block}
+  .ov-inner{max-width:900px;margin:0 auto;text-align:center}
+  .ov-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:20px 0}
+  .ov-grid.small .flip{width:130px}
+  .flip{width:150px;aspect-ratio:3/4.1;perspective:900px;cursor:pointer}
+  .flip .inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+  .flip.on .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px}
+  .face.back{background:linear-gradient(145deg,#ff0033,#7d0019);display:grid;place-items:center;border:2px solid #ffffff33}
+  .face.back::after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+  .face.front{transform:rotateY(180deg)}
+  .face.front .card{width:100%;height:100%;aspect-ratio:auto}
+  .summary{color:var(--mut);margin-top:6px}
+  .summary b{color:var(--txt)}
+
+  /* ---- Collection / Catalogue ---- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .filters button{background:var(--panel2);padding:7px 14px;border-radius:16px;font-weight:600;font-size:13px;border:1px solid transparent}
+  .filters button.on{border-color:var(--txt)}
+  .bar{height:8px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+  .bar div{height:100%;background:var(--red);transition:width .4s}
+  .search{width:100%;max-width:460px;padding:11px 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:inherit;outline:none}
+  .search:focus{border-color:var(--txt)}
+  .toprow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .empty{padding:60px 10px;text-align:center;color:var(--mut)}
+  .danger{margin-top:40px;color:var(--mut);font-size:13px;line-height:1.6}
+  .danger button{background:transparent;color:#ff6b6b;text-decoration:underline;padding:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i>▶</i> YouTube Masters</div>
+  <nav>
+    <button data-tab="pulls" class="on">Pulls</button>
+    <button data-tab="collection">Ma collection</button>
+    <button data-tab="catalogue">Catalogue</button>
+  </nav>
+  <div class="stats">
+    <span>🃏 <b id="s-comp">0/0</b></span>
+    <span>👥 <b id="s-abos">0</b> abos</span>
+  </div>
+</header>
+
+<main id="main"></main>
+<div id="overlay"><div class="ov-inner" id="ov"></div></div>
+
+<!-- Les chaînes (nom, abonnés, catégorie…) : fichier généré par scripts/update_data.py -->
+<script src="cards.js"></script>
+<script>
+/* =========================================================
+   DONNÉES : lues dans cards.js. La RARETÉ dépend du nombre d'abonnés.
+   ========================================================= */
+const DATA = window.CARDS_DATA || {cards: [], source: ''};
+
+const TIERS = [                      // du plus rare au plus commun
+  {k:'S', min:100e6},               // Secret      : 100 M d'abonnés et +
+  {k:'M', min:40e6},                // Mythique    : 40 à 100 M
+  {k:'L', min:20e6},                // Légendaire  : 20 à 40 M
+  {k:'E', min:8e6},                 // Épique      : 8 à 20 M
+  {k:'R', min:3e6},                 // Rare        : 3 à 8 M
+  {k:'C', min:0}                    // Commune     : moins de 3 M
+];
+const rarityOf = subs => TIERS.find(t => subs >= t.min).k;
+
+const ORDER = ['C','R','E','L','M','S'];
+const RAR = {
+  C:{name:'Commune',    range:'moins de 3 M',  w:50,  val:5},
+  R:{name:'Rare',       range:'3 à 8 M',       w:28,  val:15},
+  E:{name:'Épique',     range:'8 à 20 M',      w:14,  val:40},
+  L:{name:'Légendaire', range:'20 à 40 M',     w:6,   val:120},
+  M:{name:'Mythique',   range:'40 à 100 M',    w:1.8, val:400},
+  S:{name:'Secret',     range:'100 M et +',    w:0.2, val:1000}
+};
+const CAT_EMOJI = {Gaming:'🎮',Humour:'😂',Sciences:'🔬',Tech:'💻',Vlog:'📹','Défis':'🏆',Streaming:'📡','Actualités':'📰',
+  Culture:'🧠',Cuisine:'🍳',Sport:'💪',Musique:'🎵','Cinéma':'🎬',Histoire:'🏛️',Lifestyle:'✨',Aventure:'🏔️','Éducation':'📚',Divertissement:'🎪'};
+
+const slug = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '');
+function fmt(n){
+  if (n >= 1e6){ const v = n / 1e6; return (v >= 100 ? String(Math.round(v)) : v.toFixed(1).replace(/\.0$/, '')).replace('.', ',') + ' M'; }
+  if (n >= 1e3) return Math.round(n / 1e3) + ' k';
+  return String(n);
+}
+
+const CARDS = DATA.cards.map((c, i) => ({
+  id: i + 1, slug: slug(c.n), n: c.n, h: c.h || '', cat: c.cat, subs: c.subs, est: !!c.est,
+  r: rarityOf(c.subs), e: CAT_EMOJI[c.cat] || '▶️'
+}));
+
+/* =========================================================
+   RÉGLAGES DU JEU
+   ========================================================= */
+const PACK_SIZE   = 5;        // cartes par pack
+const PACK_MAX    = 10;       // packs gratuits stockés au maximum
+const PACK_EVERY  = 30000;    // ms entre deux packs gratuits
+const PACK_PRICE  = 100;      // prix d'un pack en abos
+const KEY  = 'youtube-masters-save-v4';
+const CKEY = 'youtube-masters-custom-v1';   // photos choisies à la main
+
+/* =========================================================
+   ÉTAT + SAUVEGARDE  (les cartes sont retenues par leur nom : slug)
+   ========================================================= */
+let S = load();
+function fresh(){ return {owned:{}, abos:0, packs:3, last:Date.now(), opened:0}; }
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.owned) return s; } catch(e){}
+  return fresh();
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+const owned = c => S.owned[c.slug] || 0;
+
+function regen(){
+  const now = Date.now();
+  if (S.packs >= PACK_MAX){ S.last = now; return; }
+  const gained = Math.floor((now - S.last) / PACK_EVERY);
+  if (gained > 0){
+    S.packs = Math.min(PACK_MAX, S.packs + gained);
+    S.last += gained * PACK_EVERY;
+    if (S.packs >= PACK_MAX) S.last = now;
+    save();
+  }
+}
+
+/* =========================================================
+   PHOTOS — ordre pour chaque carte :
+   1) photo choisie à la main (bouton « Changer la photo »)
+   2) photos/<nom>.jpg  (avatars YouTube, remplis par scripts/update_data.py)
+   3) avatar YouTube via unavatar.io (secours, quota limité)
+   4) emoji de la catégorie
+   ========================================================= */
+let CU = {};
+try { CU = JSON.parse(localStorage.getItem(CKEY)) || {}; } catch(e){}
+const saveCU = () => { try { localStorage.setItem(CKEY, JSON.stringify(CU)); } catch(e){ alert("Impossible d'enregistrer la photo (stockage plein ?)"); } };
+
+function hydrate(){
+  document.querySelectorAll('.art[data-pid]').forEach(el => {
+    if (el.dataset.h) return;
+    el.dataset.h = '1';
+    const c = CARDS[el.dataset.pid - 1];
+    if (!c) return;
+    const urls = [CU[c.slug], `photos/${c.slug}.jpg`, c.h ? `https://unavatar.io/youtube/${c.h}` : ''].filter(Boolean);
+    const img = document.createElement('img');
+    img.alt = c.n;
+    let i = 0;
+    img.onerror = () => { i++; if (i < urls.length) img.src = urls[i]; else img.remove(); };   // sinon : emoji
+    img.src = urls[0];
+    el.appendChild(img);
+  });
+}
+function pickPhoto(card){
+  const v = prompt(`Photo pour ${card.n}\n\n• Colle l'adresse (URL) d'une image\n• ou laisse vide pour choisir un fichier sur ton PC\n• ou tape 0 pour retirer ta photo`, '');
+  if (v === null) return;
+  const done = () => { saveCU(); closeOv(); render(); };
+  const t = v.trim();
+  if (t === '0'){ delete CU[card.slug]; done(); return; }
+  if (t){ CU[card.slug] = t; done(); return; }
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const w = 360, h = Math.round(im.height * w / im.width);
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(im, 0, 0, w, h);
+        CU[card.slug] = cv.toDataURL('image/jpeg', .85); done();
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  };
+  inp.click();
+}
+
+/* =========================================================
+   TIRAGE
+   ========================================================= */
+function rollRarity(minRare){
+  const pool = ORDER.filter(r => (!minRare || r !== 'C') && CARDS.some(c => c.r === r));
+  const total = pool.reduce((a, r) => a + RAR[r].w, 0);
+  let x = Math.random() * total;
+  for (const r of pool){ x -= RAR[r].w; if (x < 0) return r; }
+  return pool[0];
+}
+function pickCard(r){
+  const list = CARDS.filter(c => c.r === r);
+  return list[Math.floor(Math.random() * list.length)];
+}
+function openOnePack(){
+  const out = [];
+  for (let i = 0; i < PACK_SIZE; i++){
+    const card = pickCard(rollRarity(i === PACK_SIZE - 1)); // dernière carte : Rare minimum
+    const isNew = !owned(card);
+    let gain = 0;
+    if (!isNew){ gain = RAR[card.r].val; S.abos += gain; }
+    S.owned[card.slug] = owned(card) + 1;
+    out.push({card, isNew, gain});
+  }
+  S.opened++;
+  return out;
+}
+
+/* =========================================================
+   RENDU
+   ========================================================= */
+const $ = s => document.querySelector(s);
+let tab = 'pulls';
+let filterC = 'ALL';          // filtre de la collection
+let filterK = 'ALL';          // filtre du catalogue
+let ownK = 'all';             // catalogue : all / have / missing
+let query = '';               // recherche du catalogue
+
+function cardHTML(c, count, isNew, dim, badge){
+  const num = '#' + String(c.id).padStart(3, '0');
+  return `<div class="card r-${c.r}${dim ? ' dim' : ''}" data-id="${c.id}">
+    <div class="art" data-pid="${c.id}">${c.e}</div><div class="nm">${c.n}</div>
+    <div class="rl">${RAR[c.r].name}</div><div class="num">${num} · ${c.est ? '≈ ' : ''}${fmt(c.subs)} abos</div>
+    ${count > 1 ? `<span class="cnt">x${count}</span>` : ''}${isNew ? '<span class="new">NEW</span>' : ''}${badge ? '<span class="own">✓</span>' : ''}
+  </div>`;
+}
+function bindCardClicks(root){
+  root.querySelectorAll('.card[data-id]').forEach(el => el.onclick = () => openDetail(CARDS[el.dataset.id - 1]));
+}
+function closeOv(){ $('#overlay').classList.remove('show'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOv(); });
+
+function openDetail(c){
+  const have = owned(c);
+  const url = c.h ? `https://www.youtube.com/${c.h}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(c.n)}&sp=EgIQAg%253D%253D`;
+  $('#ov').innerHTML = `
+    <div style="display:flex;gap:28px;justify-content:center;flex-wrap:wrap;align-items:flex-start;margin-top:30px">
+      <div style="width:230px">${cardHTML(c, have, false, false)}</div>
+      <div style="text-align:left;max-width:320px;line-height:1.8">
+        <h2 style="margin:0 0 6px;font-size:26px">${c.n}</h2>
+        <div><b style="color:var(--${c.r})">${RAR[c.r].name}</b> · ${RAR[c.r].range} d'abonnés</div>
+        <div>👥 ${c.est ? '≈ ' : ''}${fmt(c.subs)} abonnés${c.est ? ' <span class="hint">(estimation)</span>' : ''}</div>
+        <div>Catégorie : ${c.cat}</div>
+        <div>Classement : n°${c.id} sur ${CARDS.length}</div>
+        <div>Dans ma collection : ${have ? 'x' + have : 'pas encore'}</div>
+        <div class="btns" style="justify-content:flex-start;margin-top:14px">
+          <a class="btn alt" href="${url}" target="_blank" rel="noopener">Voir la chaîne ↗</a>
+          <button class="btn alt" id="d-photo">Changer la photo</button>
+        </div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:28px"><button class="btn" id="ov-close">Fermer</button></div>`;
+  $('#overlay').classList.add('show');
+  $('#ov-close').onclick = closeOv;
+  $('#d-photo').onclick = () => pickPhoto(c);
+  hydrate();
+}
+
+function renderHeader(){
+  const have = CARDS.filter(c => owned(c)).length;
+  $('#s-comp').textContent = `${have}/${CARDS.length}`;
+  $('#s-abos').textContent = S.abos;
+}
+
+/* ---------- Pulls ---------- */
+function renderPulls(){
+  $('#main').innerHTML = `
+    <div class="pullbox">
+      <div class="pack"><div class="play"></div><small>BOOSTER</small></div>
+      <div><b id="pk-count" style="font-size:22px"></b> <span class="hint">pack(s) en stock</span></div>
+      <div class="hint" id="pk-timer"></div>
+      <div class="btns">
+        <button class="btn" id="b-open">Ouvrir un pack</button>
+        <button class="btn alt" id="b-all">Tout ouvrir</button>
+        <button class="btn alt" id="b-buy">Acheter un pack (${PACK_PRICE} abos)</button>
+      </div>
+      <div class="hint">Un pack gratuit toutes les ${PACK_EVERY/1000} s (stock max ${PACK_MAX}). Les doublons te rapportent des abos.<br>
+      Plus une chaîne a d'abonnés, plus sa carte est rare.</div>
+    </div>
+    <h2>Statistiques</h2>
+    <div class="hint">Packs ouverts : <b style="color:#fff">${S.opened}</b> · Cartes possédées (avec doublons) : <b style="color:#fff">${Object.values(S.owned).reduce((a,b)=>a+b,0)}</b></div>`;
+  $('#b-open').onclick = () => doOpen(1);
+  $('#b-all').onclick  = () => doOpen(S.packs);
+  $('#b-buy').onclick  = () => { if (S.abos >= PACK_PRICE){ S.abos -= PACK_PRICE; S.packs++; save(); renderHeader(); tickUI(); } };
+  tickUI();
+}
+
+function tickUI(){
+  regen();
+  const pc = $('#pk-count'); if (!pc) return;
+  pc.textContent = S.packs;
+  const left = S.packs >= PACK_MAX ? 0 : Math.ceil((PACK_EVERY - (Date.now() - S.last)) / 1000);
+  $('#pk-timer').textContent = S.packs >= PACK_MAX ? 'Stock plein — ouvre des packs !' : `Prochain pack gratuit dans ${Math.max(0,left)} s`;
+  $('#b-open').disabled = S.packs < 1;
+  $('#b-all').disabled  = S.packs < 2;
+  $('#b-all').textContent = S.packs >= 2 ? `Tout ouvrir (${S.packs})` : 'Tout ouvrir';
+  $('#b-buy').disabled  = S.abos < PACK_PRICE;
+}
+
+function doOpen(n){
+  regen();
+  n = Math.min(n, S.packs);
+  if (n < 1) return;
+  S.packs -= n;
+  if (S.packs < PACK_MAX && S.last > Date.now()) S.last = Date.now();
+  let results = [];
+  for (let i = 0; i < n; i++) results = results.concat(openOnePack());
+  save(); renderHeader(); tickUI();
+  showReveal(results, n);
+}
+
+function showReveal(results, nPacks){
+  const gain = results.reduce((a,x) => a + x.gain, 0);
+  const news = results.filter(x => x.isNew).length;
+  const single = nPacks === 1;
+  const sorted = single ? results : results.slice().sort((a,b) => ORDER.indexOf(b.card.r) - ORDER.indexOf(a.card.r));
+  $('#ov').innerHTML = `
+    <h2 style="font-size:22px;margin:0">${single ? 'Clique sur les cartes pour les retourner' : nPacks + ' packs ouverts !'}</h2>
+    <div class="ov-grid ${single ? '' : 'small'}">
+      ${sorted.map(x => `<div class="flip ${single ? '' : 'on'}"><div class="inner">
+        <div class="face back"></div>
+        <div class="face front">${cardHTML(x.card, owned(x.card), x.isNew)}</div></div></div>`).join('')}
+    </div>
+    <div class="summary"><b>${news}</b> nouvelle(s) carte(s) · <b>+${gain}</b> abos (doublons)</div>
+    <div class="btns" style="margin-top:18px">
+      ${single ? '<button class="btn alt" id="ov-rev">Tout révéler</button>' : ''}
+      <button class="btn" id="ov-close">Fermer</button>
+    </div>`;
+  $('#overlay').classList.add('show');
+  document.querySelectorAll('#ov .flip').forEach(f => f.onclick = () => f.classList.toggle('on'));
+  const rev = $('#ov-rev'); if (rev) rev.onclick = () => {
+    document.querySelectorAll('#ov .flip').forEach((f,i) => setTimeout(() => f.classList.add('on'), i * 250));
+  };
+  $('#ov-close').onclick = () => { closeOv(); render(); };
+  hydrate();
+}
+
+/* ---------- Ma collection : uniquement les cartes possédées ---------- */
+function renderCollection(){
+  const mine = CARDS.filter(c => owned(c));
+  const pct = CARDS.length ? Math.round(mine.length / CARDS.length * 100) : 0;
+  const list = mine.filter(c => filterC === 'ALL' || c.r === filterC);
+  $('#main').innerHTML = `
+    <div><b>Ma collection : ${mine.length}/${CARDS.length}</b> <span class="hint">(${pct} %)</span></div>
+    <div class="bar"><div style="width:${pct}%"></div></div>
+    <div class="filters" style="margin-top:14px">
+      <button data-f="ALL" class="${filterC==='ALL'?'on':''}">Toutes (${mine.length})</button>
+      ${ORDER.map(r => `<button data-f="${r}" class="${filterC===r?'on':''}" style="color:var(--${r})">${RAR[r].name} ${mine.filter(c => c.r === r).length}</button>`).join('')}
+    </div>
+    ${mine.length === 0
+      ? '<div class="empty">Tu n\'as encore aucune carte.<br>Ouvre des packs dans l\'onglet Pulls !</div>'
+      : list.length === 0
+        ? '<div class="empty">Aucune carte de cette rareté pour l\'instant.</div>'
+        : `<div class="grid">${list.map(c => cardHTML(c, owned(c), false, false)).join('')}</div>`}
+    <div class="danger">
+      Sauvegarde automatique dans ce navigateur. Jeu de fans, non affilié aux créateurs cités.<br>
+      <button id="reset">Réinitialiser la partie</button>
+    </div>`;
+  document.querySelectorAll('.filters button').forEach(b => b.onclick = () => { filterC = b.dataset.f; renderCollection(); });
+  $('#reset').onclick = () => { if (confirm('Tout effacer et recommencer ?')){ S = fresh(); save(); render(); } };
+  bindCardClicks($('#main'));
+  hydrate();
+}
+
+/* ---------- Catalogue : toutes les cartes du jeu + recherche ---------- */
+function renderCatalogue(){
+  const src = DATA.source === 'youtube-api'
+    ? `Nombres d'abonnés mis à jour le ${DATA.updated}.`
+    : 'Les nombres d\'abonnés (≈) sont des estimations, remplacées par les vrais chiffres après une mise à jour (voir README).';
+  $('#main').innerHTML = `
+    <div class="toprow">
+      <input id="q" class="search" type="search" placeholder="Rechercher un YouTubeur, une catégorie (Gaming, Humour…), une rareté…" autocomplete="off">
+    </div>
+    <div class="filters">
+      <button data-k="ALL" class="${filterK==='ALL'?'on':''}">Toutes (${CARDS.length})</button>
+      ${ORDER.slice().reverse().map(r => `<button data-k="${r}" class="${filterK===r?'on':''}" style="color:var(--${r})">${RAR[r].name} · ${RAR[r].range} (${CARDS.filter(c => c.r === r).length})</button>`).join('')}
+    </div>
+    <div class="filters">
+      <button data-o="all" class="${ownK==='all'?'on':''}">Toutes les cartes</button>
+      <button data-o="have" class="${ownK==='have'?'on':''}">Que je possède</button>
+      <button data-o="missing" class="${ownK==='missing'?'on':''}">Qu'il me manque</button>
+    </div>
+    <div class="hint" id="cat-count" style="margin-bottom:12px"></div>
+    <div id="cat-grid"></div>
+    <div class="danger">
+      Les cartes grisées sont celles que tu n'as pas encore. Classées par nombre d'abonnés. Clique sur une carte pour voir sa fiche.<br>
+      ${src}
+    </div>`;
+  const q = $('#q'); q.value = query;
+  q.oninput = () => { query = q.value; updateCatalogue(); };
+  document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { filterK = b.dataset.k; renderCatalogue(); });
+  document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { ownK = b.dataset.o; renderCatalogue(); });
+  updateCatalogue();
+}
+function updateCatalogue(){
+  const q = norm(query).trim();
+  const list = CARDS.filter(c =>
+    (filterK === 'ALL' || c.r === filterK) &&
+    (ownK === 'all' || (ownK === 'have') === !!owned(c)) &&
+    (!q || norm(`${c.n} ${c.cat} ${RAR[c.r].name}`).includes(q)));
+  const have = list.filter(c => owned(c)).length;
+  $('#cat-count').textContent = `${list.length} carte(s) · ${have} possédée(s)`;
+  $('#cat-grid').innerHTML = list.length
+    ? `<div class="grid">${list.map(c => cardHTML(c, owned(c), false, !owned(c), !!owned(c))).join('')}</div>`
+    : '<div class="empty">Aucune carte ne correspond à ta recherche.</div>';
+  bindCardClicks($('#cat-grid'));
+  hydrate();
+}
+
+function render(){
+  renderHeader();
+  if (!CARDS.length){
+    $('#main').innerHTML = '<div class="empty">Aucune carte trouvée : le fichier <b>cards.js</b> est manquant ou vide.<br>Lance <code>python scripts/update_data.py --offline</code>.</div>';
+    return;
+  }
+  if (tab === 'pulls') renderPulls();
+  else if (tab === 'collection') renderCollection();
+  else renderCatalogue();
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+
+setInterval(() => { if (tab === 'pulls' && !$('#overlay').classList.contains('show')) tickUI(); }, 500);
+regen();
+render();
+</script>
+</body>
+</html>
