@@ -1,0 +1,800 @@
+[
+ {
+  "n": "Squeezie",
+  "h": "@Squeezie",
+  "c": "Humour",
+  "s": 19
+ },
+ {
+  "n": "Cyprien",
+  "h": "@cyprien",
+  "c": "Humour",
+  "s": 14
+ },
+ {
+  "n": "Norman",
+  "h": "@NormanFaitDesVideos",
+  "c": "Humour",
+  "s": 12
+ },
+ {
+  "n": "Inoxtag",
+  "h": "@Inoxtag",
+  "c": "Aventure",
+  "s": 10
+ },
+ {
+  "n": "Michou",
+  "h": "@Michou",
+  "c": "Humour",
+  "s": 8
+ },
+ {
+  "n": "Tibo InShape",
+  "h": "@TiboInShape",
+  "c": "Sport",
+  "s": 8
+ },
+ {
+  "n": "Mister V",
+  "h": "@MisterV",
+  "c": "Humour",
+  "s": 7
+ },
+ {
+  "n": "McFly et Carlito",
+  "h": "@McFlyetCarlito",
+  "c": "Humour",
+  "s": 7
+ },
+ {
+  "n": "Natoo",
+  "h": "@Natoo",
+  "c": "Humour",
+  "s": 6
+ },
+ {
+  "n": "Amixem",
+  "h": "@Amixem",
+  "c": "Défis",
+  "s": 6
+ },
+ {
+  "n": "Gotaga",
+  "h": "@Gotaga",
+  "c": "Gaming",
+  "s": 4
+ },
+ {
+  "n": "Domingo",
+  "h": "@Domingo",
+  "c": "Gaming",
+  "s": 3
+ },
+ {
+  "n": "Léna Situations",
+  "h": "@LenaSituations",
+  "c": "Lifestyle",
+  "s": 3
+ },
+ {
+  "n": "Joyca",
+  "h": "@Joyca",
+  "c": "Humour",
+  "s": 3
+ },
+ {
+  "n": "Seb la Frite",
+  "h": "@SebLaFrite",
+  "c": "Humour",
+  "s": 3
+ },
+ {
+  "n": "Mister MV",
+  "h": "@MisterMV",
+  "c": "Humour",
+  "s": 3.5
+ },
+ {
+  "n": "Bapt&Gael",
+  "h": "@BaptGael",
+  "c": "Humour",
+  "s": 3
+ },
+ {
+  "n": "EnjoyPhoenix",
+  "h": "@EnjoyPhoenix",
+  "c": "Lifestyle",
+  "s": 3
+ },
+ {
+  "n": "Doigby",
+  "h": "@Doigby",
+  "c": "Gaming",
+  "s": 2.5
+ },
+ {
+  "n": "HugoDécrypte",
+  "h": "@HugoDecrypte",
+  "c": "Actualités",
+  "s": 2.5
+ },
+ {
+  "n": "Joueur du Grenier",
+  "h": "@JoueurDuGrenier",
+  "c": "Humour",
+  "s": 2.4
+ },
+ {
+  "n": "ZeratoR",
+  "h": "@ZeratoR",
+  "c": "Streaming",
+  "s": 2
+ },
+ {
+  "n": "Siphano",
+  "h": "@Siphano",
+  "c": "Humour",
+  "s": 2
+ },
+ {
+  "n": "Maxime Biaggi",
+  "h": "@MaximeBiaggi",
+  "c": "Humour",
+  "s": 2
+ },
+ {
+  "n": "Antoine Daniel",
+  "h": "@AntoineDaniel",
+  "c": "Humour",
+  "s": 1.9
+ },
+ {
+  "n": "Dr Nozman",
+  "h": "@DrNozman",
+  "c": "Sciences",
+  "s": 1.8
+ },
+ {
+  "n": "Kameto",
+  "h": "@Kameto",
+  "c": "Streaming",
+  "s": 1.5
+ },
+ {
+  "n": "Fabien Olicard",
+  "h": "@FabienOlicard",
+  "c": "Culture",
+  "s": 1.5
+ },
+ {
+  "n": "e-penser",
+  "h": "@epenser",
+  "c": "Sciences",
+  "s": 1.5
+ },
+ {
+  "n": "Nota Bene",
+  "h": "",
+  "c": "Histoire",
+  "s": 1.5
+ },
+ {
+  "n": "Micode",
+  "h": "@Micode",
+  "c": "Tech",
+  "s": 1.5
+ },
+ {
+  "n": "Dirty Biology",
+  "h": "@DirtyBiology",
+  "c": "Sciences",
+  "s": 1.5
+ },
+ {
+  "n": "Defakator",
+  "h": "@Defakator",
+  "c": "Sciences",
+  "s": 1.5
+ },
+ {
+  "n": "Le Grand JD",
+  "h": "@LeGrandJD",
+  "c": "Humour",
+  "s": 1.5
+ },
+ {
+  "n": "Wankil Studio",
+  "h": "@WankilStudio",
+  "c": "Gaming",
+  "s": 1.5
+ },
+ {
+  "n": "Sardoche",
+  "h": "@Sardoche",
+  "c": "Gaming",
+  "s": 1.5
+ },
+ {
+  "n": "C'est pas sorcier",
+  "h": "@cestpassorcier",
+  "c": "Éducation",
+  "s": 1.5
+ },
+ {
+  "n": "Poisson Fécond",
+  "h": "@PoissonFecond",
+  "c": "Humour",
+  "s": 1.2
+ },
+ {
+  "n": "Science étonnante",
+  "h": "@ScienceEtonnante",
+  "c": "Sciences",
+  "s": 1.1
+ },
+ {
+  "n": "Le Fossoyeur de Films",
+  "h": "@LeFossoyeurdeFilms",
+  "c": "Cinéma",
+  "s": 1
+ },
+ {
+  "n": "Lufy",
+  "h": "@Lufy",
+  "c": "Humour",
+  "s": 1
+ },
+ {
+  "n": "Pierre Croce",
+  "h": "@PierreCroce",
+  "c": "Humour",
+  "s": 1
+ },
+ {
+  "n": "Mynthos",
+  "h": "@Mynthos",
+  "c": "Gaming",
+  "s": 1
+ },
+ {
+  "n": "Locklear",
+  "h": "@Locklear",
+  "c": "Gaming",
+  "s": 1
+ },
+ {
+  "n": "Kemar",
+  "h": "@Kemar",
+  "c": "Humour",
+  "s": 1
+ },
+ {
+  "n": "Ponce",
+  "h": "@Ponce",
+  "c": "Gaming",
+  "s": 0.8
+ },
+ {
+  "n": "Cyrus North",
+  "h": "@CyrusNorth",
+  "c": "Humour",
+  "s": 0.7
+ },
+ {
+  "n": "Underscore_",
+  "h": "@Underscore_",
+  "c": "Tech",
+  "s": 0.5
+ },
+ {
+  "n": "Mister Geopolitix",
+  "h": "@MisterGeopolitix",
+  "c": "Actualités",
+  "s": 0.5
+ },
+ {
+  "n": "ScienceClic",
+  "h": "@ScienceClic",
+  "c": "Sciences",
+  "s": 0.5
+ },
+ {
+  "n": "Axolot",
+  "h": "@Axolot",
+  "c": "Sciences",
+  "s": 0.5
+ },
+ {
+  "n": "AyPierre",
+  "h": "@AyPierre",
+  "c": "Gaming",
+  "s": 0.5
+ },
+ {
+  "n": "Studio Bagel",
+  "h": "@StudioBagel",
+  "c": "Humour",
+  "s": 0.5
+ },
+ {
+  "n": "Hygiène Mentale",
+  "h": "@HygieneMentale",
+  "c": "Sciences",
+  "s": 0.4
+ },
+ {
+  "n": "Tronche en Biais",
+  "h": "@TroncheEnBiais",
+  "c": "Sciences",
+  "s": 0.3
+ },
+ {
+  "n": "MrBeast",
+  "h": "@MrBeast",
+  "c": "Défis",
+  "s": 400
+ },
+ {
+  "n": "PewDiePie",
+  "h": "@PewDiePie",
+  "c": "Gaming",
+  "s": 110
+ },
+ {
+  "n": "Mark Rober",
+  "h": "@MarkRober",
+  "c": "Sciences",
+  "s": 65
+ },
+ {
+  "n": "Dude Perfect",
+  "h": "@DudePerfect",
+  "c": "Sport",
+  "s": 60
+ },
+ {
+  "n": "IShowSpeed",
+  "h": "@IShowSpeed",
+  "c": "Streaming",
+  "s": 42
+ },
+ {
+  "n": "Markiplier",
+  "h": "@markiplier",
+  "c": "Gaming",
+  "s": 38
+ },
+ {
+  "n": "Jacksepticeye",
+  "h": "@jacksepticeye",
+  "c": "Gaming",
+  "s": 30
+ },
+ {
+  "n": "DanTDM",
+  "h": "@DanTDM",
+  "c": "Gaming",
+  "s": 27
+ },
+ {
+  "n": "Smosh",
+  "h": "@smosh",
+  "c": "Humour",
+  "s": 26
+ },
+ {
+  "n": "Zach King",
+  "h": "@ZachKing",
+  "c": "Humour",
+  "s": 24
+ },
+ {
+  "n": "SSundee",
+  "h": "@SSundee",
+  "c": "Gaming",
+  "s": 24
+ },
+ {
+  "n": "Kurzgesagt",
+  "h": "@kurzgesagt",
+  "c": "Sciences",
+  "s": 24
+ },
+ {
+  "n": "Ninja",
+  "h": "@Ninja",
+  "c": "Gaming",
+  "s": 24
+ },
+ {
+  "n": "Dhar Mann",
+  "h": "@DharMann",
+  "c": "Divertissement",
+  "s": 22
+ },
+ {
+  "n": "Gordon Ramsay",
+  "h": "@GordonRamsay",
+  "c": "Cuisine",
+  "s": 22
+ },
+ {
+  "n": "Tasty",
+  "h": "@buzzfeedtasty",
+  "c": "Cuisine",
+  "s": 21
+ },
+ {
+  "n": "Vsauce",
+  "h": "@Vsauce",
+  "c": "Sciences",
+  "s": 21
+ },
+ {
+  "n": "MKBHD",
+  "h": "@mkbhd",
+  "c": "Tech",
+  "s": 20
+ },
+ {
+  "n": "Mrwhosetheboss",
+  "h": "@Mrwhosetheboss",
+  "c": "Tech",
+  "s": 20
+ },
+ {
+  "n": "ZHC",
+  "h": "@ZHC",
+  "c": "Défis",
+  "s": 25
+ },
+ {
+  "n": "Veritasium",
+  "h": "@veritasium",
+  "c": "Sciences",
+  "s": 19
+ },
+ {
+  "n": "Unbox Therapy",
+  "h": "@unboxtherapy",
+  "c": "Tech",
+  "s": 18
+ },
+ {
+  "n": "Good Mythical Morning",
+  "h": "@GoodMythicalMorning",
+  "c": "Divertissement",
+  "s": 18
+ },
+ {
+  "n": "Ryan Trahan",
+  "h": "@RyanTrahan",
+  "c": "Défis",
+  "s": 17
+ },
+ {
+  "n": "Linus Tech Tips",
+  "h": "@LinusTechTips",
+  "c": "Tech",
+  "s": 16
+ },
+ {
+  "n": "Athlean-X",
+  "h": "@ATHLEANX",
+  "c": "Sport",
+  "s": 14
+ },
+ {
+  "n": "Lilly Singh",
+  "h": "@LillySingh",
+  "c": "Humour",
+  "s": 14
+ },
+ {
+  "n": "Lofi Girl",
+  "h": "@LofiGirl",
+  "c": "Musique",
+  "s": 14
+ },
+ {
+  "n": "TommyInnit",
+  "h": "@TommyInnit",
+  "c": "Gaming",
+  "s": 13
+ },
+ {
+  "n": "Casey Neistat",
+  "h": "@casey",
+  "c": "Vlog",
+  "s": 12.5
+ },
+ {
+  "n": "Dream",
+  "h": "@dream",
+  "c": "Gaming",
+  "s": 12
+ },
+ {
+  "n": "Emma Chamberlain",
+  "h": "@emmachamberlain",
+  "c": "Vlog",
+  "s": 12
+ },
+ {
+  "n": "Vox",
+  "h": "@Vox",
+  "c": "Actualités",
+  "s": 12
+ },
+ {
+  "n": "SmarterEveryDay",
+  "h": "@smartereveryday",
+  "c": "Sciences",
+  "s": 11
+ },
+ {
+  "n": "Binging with Babish",
+  "h": "@bingingwithbabish",
+  "c": "Cuisine",
+  "s": 10
+ },
+ {
+  "n": "JerryRigEverything",
+  "h": "@JerryRigEverything",
+  "c": "Tech",
+  "s": 10
+ },
+ {
+  "n": "GeorgeNotFound",
+  "h": "@GeorgeNotFound",
+  "c": "Gaming",
+  "s": 10
+ },
+ {
+  "n": "Grian",
+  "h": "@Grian",
+  "c": "Gaming",
+  "s": 10
+ },
+ {
+  "n": "Mark Wiens",
+  "h": "@MarkWiens",
+  "c": "Cuisine",
+  "s": 10
+ },
+ {
+  "n": "Joshua Weissman",
+  "h": "@JoshuaWeissman",
+  "c": "Cuisine",
+  "s": 9
+ },
+ {
+  "n": "Yes Theory",
+  "h": "@YesTheory",
+  "c": "Aventure",
+  "s": 9
+ },
+ {
+  "n": "Khan Academy",
+  "h": "@khanacademy",
+  "c": "Éducation",
+  "s": 9
+ },
+ {
+  "n": "CaseOh",
+  "h": "@CaseOh",
+  "c": "Gaming",
+  "s": 8
+ },
+ {
+  "n": "Corpse Husband",
+  "h": "@CorpseHusband",
+  "c": "Gaming",
+  "s": 8
+ },
+ {
+  "n": "Kai Cenat",
+  "h": "@KaiCenat",
+  "c": "Streaming",
+  "s": 8
+ },
+ {
+  "n": "Quackity",
+  "h": "@Quackity",
+  "c": "Gaming",
+  "s": 8
+ },
+ {
+  "n": "Sapnap",
+  "h": "@Sapnap",
+  "c": "Gaming",
+  "s": 8
+ },
+ {
+  "n": "Mumbo Jumbo",
+  "h": "@MumboJumbo",
+  "c": "Gaming",
+  "s": 8
+ },
+ {
+  "n": "minutephysics",
+  "h": "@minutephysics",
+  "c": "Sciences",
+  "s": 8
+ },
+ {
+  "n": "SciShow",
+  "h": "@SciShow",
+  "c": "Sciences",
+  "s": 8
+ },
+ {
+  "n": "Pokimane",
+  "h": "@pokimane",
+  "c": "Streaming",
+  "s": 7
+ },
+ {
+  "n": "iJustine",
+  "h": "@ijustine",
+  "c": "Tech",
+  "s": 7
+ },
+ {
+  "n": "3Blue1Brown",
+  "h": "@3blue1brown",
+  "c": "Sciences",
+  "s": 7
+ },
+ {
+  "n": "shroud",
+  "h": "@shroud",
+  "c": "Gaming",
+  "s": 7
+ },
+ {
+  "n": "Tom Scott",
+  "h": "@TomScottGo",
+  "c": "Éducation",
+  "s": 6.5
+ },
+ {
+  "n": "Philip DeFranco",
+  "h": "@PhilipDeFranco",
+  "c": "Actualités",
+  "s": 6.5
+ },
+ {
+  "n": "Johnny Harris",
+  "h": "@johnnyharris",
+  "c": "Actualités",
+  "s": 6.5
+ },
+ {
+  "n": "Ludwig",
+  "h": "@ludwig",
+  "c": "Streaming",
+  "s": 6
+ },
+ {
+  "n": "CGP Grey",
+  "h": "@CGPGrey",
+  "c": "Éducation",
+  "s": 6
+ },
+ {
+  "n": "NileRed",
+  "h": "@NileRed",
+  "c": "Sciences",
+  "s": 6
+ },
+ {
+  "n": "Austin Evans",
+  "h": "@austinevans",
+  "c": "Tech",
+  "s": 6
+ },
+ {
+  "n": "Peter McKinnon",
+  "h": "@petermckinnon",
+  "c": "Vlog",
+  "s": 5.5
+ },
+ {
+  "n": "Ali Abdaal",
+  "h": "@AliAbdaal",
+  "c": "Éducation",
+  "s": 5.5
+ },
+ {
+  "n": "Wilbur Soot",
+  "h": "@WilburSoot",
+  "c": "Gaming",
+  "s": 5
+ },
+ {
+  "n": "Numberphile",
+  "h": "@numberphile",
+  "c": "Sciences",
+  "s": 5
+ },
+ {
+  "n": "Jacksfilms",
+  "h": "@jacksfilms",
+  "c": "Humour",
+  "s": 5
+ },
+ {
+  "n": "Rick Beato",
+  "h": "@RickBeato",
+  "c": "Musique",
+  "s": 4.5
+ },
+ {
+  "n": "Wendover Productions",
+  "h": "@Wendoverproductions",
+  "c": "Éducation",
+  "s": 4.5
+ },
+ {
+  "n": "Valkyrae",
+  "h": "@Valkyrae",
+  "c": "Gaming",
+  "s": 4
+ },
+ {
+  "n": "Sykkuno",
+  "h": "@Sykkuno",
+  "c": "Gaming",
+  "s": 4
+ },
+ {
+  "n": "Stuff Made Here",
+  "h": "@StuffMadeHere",
+  "c": "Sciences",
+  "s": 4
+ },
+ {
+  "n": "Dave2D",
+  "h": "@Dave2D",
+  "c": "Tech",
+  "s": 4
+ },
+ {
+  "n": "Matt D'Avella",
+  "h": "@mattdavella",
+  "c": "Vlog",
+  "s": 3.8
+ },
+ {
+  "n": "Real Engineering",
+  "h": "@RealEngineering",
+  "c": "Sciences",
+  "s": 3.5
+ },
+ {
+  "n": "Fireship",
+  "h": "@Fireship",
+  "c": "Tech",
+  "s": 3.5
+ },
+ {
+  "n": "xQc",
+  "h": "@xQcOW",
+  "c": "Streaming",
+  "s": 3
+ },
+ {
+  "n": "Technology Connections",
+  "h": "@TechnologyConnections",
+  "c": "Éducation",
+  "s": 3
+ },
+ {
+  "n": "Adam Neely",
+  "h": "@AdamNeely",
+  "c": "Musique",
+  "s": 1.7
+ }
+]
