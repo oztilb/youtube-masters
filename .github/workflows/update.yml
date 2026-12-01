@@ -1,0 +1,42 @@
+name: Mettre à jour les chaînes
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"        # chaque lundi à 4 h (UTC)
+  workflow_dispatch:           # bouton "Run workflow" dans l'onglet Actions
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Mise à jour des abonnés et des photos (nécessite le secret YOUTUBE_API_KEY)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          pip install requests
+          python scripts/update_data.py
+
+      - name: Enregistrer et republier le site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Rien à changer."
+          else
+            git commit -m "Mise à jour des chaînes"
+            git push
+            gh api -X POST repos/${{ github.repository }}/pages/builds || true
+          fi
