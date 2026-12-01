@@ -31,6 +31,7 @@ CHANNELS = ROOT / "channels.json"
 CARDS_JS = ROOT / "cards.js"
 PHOTOS = ROOT / "photos"
 API = "https://www.googleapis.com/youtube/v3"
+YOUTUBE_API_KEY=AIzaSyBKHqDylNDAjJjymWTTw-6_u-kbelIr1fk
 
 FORCE = "--force" in sys.argv
 OFFLINE = "--offline" in sys.argv
@@ -72,7 +73,7 @@ def main():
         offline(channels)
         return
 
-    key = os.environ.get("AIzaSyBKHqDylNDAjJjymWTTw-6_u-kbelIr1fk", "").strip()
+    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if not key:
         print("Pas de clé YOUTUBE_API_KEY : mise à jour ignorée (cards.js inchangé).")
         print("Astuce : --offline régénère cards.js à partir des estimations.")
