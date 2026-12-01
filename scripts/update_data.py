@@ -72,7 +72,7 @@ def main():
         offline(channels)
         return
 
-    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    key = os.environ.get("AIzaSyBKHqDylNDAjJjymWTTw-6_u-kbelIr1fk", "").strip()
     if not key:
         print("Pas de clé YOUTUBE_API_KEY : mise à jour ignorée (cards.js inchangé).")
         print("Astuce : --offline régénère cards.js à partir des estimations.")
