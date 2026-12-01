@@ -8,7 +8,7 @@ le nombre d'abonnés et l'avatar de chaque chaîne, puis écrit :
   - photos/<nom>.jpg  l'avatar de chaque chaîne
 
 Utilisation :
-  set YOUTUBE_API_KEY=AIzaSyBKHqDylNDAjJjymWTTw-6_u-kbelIr1fk       (ou variable d'environnement / secret GitHub)
+  set YOUTUBE_API_KEY=ta_cle        (ou variable d'environnement / secret GitHub)
   python scripts/update_data.py             mise à jour complète
   python scripts/update_data.py --force     retélécharge aussi les photos déjà présentes
   python scripts/update_data.py --offline   régénère cards.js avec les estimations de channels.json
